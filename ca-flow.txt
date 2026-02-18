@@ -1,0 +1,47 @@
+flowchart TD
+    subgraph CA_Flow [CA: 候補者担当オペレーション]
+        direction TB
+        
+        Start((開始))
+
+        %% 1. 集客
+        subgraph Phase1 [1. 母集団形成・アプローチ]
+            Op1[スカウト媒体DB検索] --> Op2[スカウトメール送信]
+            Op2 --> Op3[面談予約獲得]
+        end
+
+        %% 2. 面談
+        subgraph Phase2 [2. 面談・求人紹介]
+            Op3 --> Op4[キャリア面談実施<br>転職軸/スキル棚卸し]
+            Op4 --> Op5[求人紹介・打診]
+            Op5 --> Op6[応募意思の獲得]
+        end
+
+        %% 3. 選考対策
+        subgraph Phase3 [3. 書類・面接対策]
+            Op6 --> Op7[レジュメ添削<br>職務経歴書/履歴書]
+            Op7 --> Op8[社内推薦依頼 to RA]
+            Op8 --> Op9[面接対策実施<br>想定問答/模擬面接]
+        end
+
+        %% 4. 意思決定支援
+        subgraph Phase4 [4. 意向上げ・クロージング]
+            Op9 --> Op10[面接後感想ヒアリング]
+            Op10 --> Op11[志望度確認・グリップ]
+            Op11 --> Op12[内定・条件提示の解説]
+            Op12 --> Op13[退職交渉アドバイス]
+            Op13 --> Op14[入社承諾]
+        end
+
+        %% 5. フォロー
+        subgraph Phase5 [5. 入社後フォロー]
+            Op14 --> Op15[入社前連絡]
+            Op15 --> Op16[入社後定着支援]
+            Op16 --> End((完了))
+        end
+
+        Phase1 --> Phase2
+        Phase2 --> Phase3
+        Phase3 --> Phase4
+        Phase4 --> Phase5
+    end

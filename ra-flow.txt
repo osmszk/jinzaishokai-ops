@@ -1,0 +1,47 @@
+flowchart TD
+    subgraph RA_Flow [RA: 企業担当オペレーション]
+        direction TB
+        
+        Start((開始))
+        
+        %% 1. 開拓
+        subgraph Phase1 [1. 新規開拓・案件獲得]
+            Op1[ターゲット選定・リスト作成] --> Op2[テレアポ・メール・DM]
+            Op2 --> Op3[商談・ヒアリング<br>経営課題/採用要件/競合情報]
+            Op3 --> Op4[契約締結<br>基本契約書/覚書]
+        end
+
+        %% 2. 求人化
+        subgraph Phase2 [2. 求人設計・共有]
+            Op5[求人票 JD 作成<br>※差別化要素の言語化] --> Op6[社内システム登録]
+            Op6 --> Op7[CAへの求人共有会<br>※マッチング要件のすり合わせ]
+        end
+
+        %% 3. 選考管理
+        subgraph Phase3 [3. 推薦・選考ハンドリング]
+            Op8[CAからの推薦受付] --> Op9[推薦状・書類チェック]
+            Op9 --> Op10[企業へ推薦]
+            Op10 --> Op11[書類選考結果回収]
+            Op11 --> Op12[面接日程調整<br>※CAと連携]
+            Op12 --> Op13[面接後フィードバック回収<br>※企業側の温度感確認]
+        end
+
+        %% 4. 成約
+        subgraph Phase4 [4. 条件交渉・クロージング]
+            Op13 --> Op14[内定獲得・オファーレター受領]
+            Op14 --> Op15[条件交渉・入社日調整]
+            Op15 --> Op16[入社承諾書の回収]
+        end
+
+        %% 5. 請求
+        subgraph Phase5 [5. 売上計上・フォロー]
+            Op16 --> Op17[入社確認]
+            Op17 --> Op18[請求書発行]
+            Op18 --> End((完了))
+        end
+
+        Phase1 --> Phase2
+        Phase2 --> Phase3
+        Phase3 --> Phase4
+        Phase4 --> Phase5
+    end

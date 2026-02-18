@@ -1,0 +1,39 @@
+sequenceDiagram
+    participant Client as 求人企業
+    participant RA as RA (対企業)
+    participant CA as CA (対候補者)
+    participant Candidate as 候補者
+
+    Note over Client, RA: 【求人獲得フェーズ】
+    RA->>Client: 新規開拓・アポイント
+    RA->>Client: ヒアリング・契約締結
+    Client->>RA: 求人票（JD）要件定義
+    RA->>RA: 求人票作成・システム登録
+    RA->>CA: 求人共有（要件・魅力の伝達）
+
+    Note over CA, Candidate: 【母集団形成・面談フェーズ】
+    CA->>Candidate: スカウト送信・集客
+    Candidate->>CA: 面談予約
+    CA->>Candidate: キャリア面談（希望ヒアリング）
+    CA->>Candidate: 求人紹介（RA案件の提示）
+
+    Note over RA, CA: 【推薦・選考フェーズ】
+    Candidate->>CA: 応募承諾
+    CA->>RA: 推薦状作成・社内推薦
+    RA->>Client: 候補者推薦（書類提出）
+    Client->>RA: 書類選考結果
+    RA->>CA: 結果共有・面接日程調整依頼
+    CA->>Candidate: 面接対策・日程調整
+
+    Note over Client, Candidate: 【面接・内定フェーズ】
+    Client->>Candidate: 面接実施（複数回）
+    RA->>Client: 面接フィードバック回収・意向確認
+    CA->>Candidate: 感想回収・意向上げ
+    Client->>RA: 内定・条件提示
+    RA->>CA: 条件通知・条件交渉
+    CA->>Candidate: 条件面談・クロージング（入社承諾）
+
+    Note over Client, Candidate: 【入社・請求フェーズ】
+    Candidate->>Client: 入社
+    RA->>Client: 成功報酬請求
+    CA->>Candidate: 入社後フォロー
