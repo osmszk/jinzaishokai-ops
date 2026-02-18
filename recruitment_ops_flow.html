@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人材紹介 オペレーションフロー(created by Claude Sonnet4.5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ca: #0ea5e9;
+    --ca-light: #e0f2fe;
+    --ca-dark: #0369a1;
+    --ra: #f59e0b;
+    --ra-light: #fef3c7;
+    --ra-dark: #b45309;
+    --both: #8b5cf6;
+    --both-light: #ede9fe;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #263147;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #334155;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--ca), var(--both), var(--ra));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Two-column layout */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .columns { grid-template-columns: 1fr; }
+  }
+
+  .column-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .column-header .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .ca-icon { background: var(--ca-light); }
+  .ra-icon { background: var(--ra-light); }
+
+  .column-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .column-header .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Phase sections */
+  .phase {
+    margin-bottom: 20px;
+  }
+
+  .phase-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+
+  /* Step cards */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 4px;
+    position: relative;
+    transition: transform 0.15s, border-color 0.15s;
+    cursor: default;
+  }
+
+  .step:hover {
+    transform: translateX(4px);
+    border-color: var(--ca);
+  }
+
+  .ra-col .step:hover {
+    border-color: var(--ra);
+  }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .step-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .tag-auto { background: #164e63; color: #67e8f9; }
+  .tag-manual { background: #1c1917; color: #a8a29e; }
+  .tag-critical { background: #450a0a; color: #fca5a5; }
+  .tag-both { background: #2e1065; color: #c4b5fd; }
+
+  /* Arrow connector */
+  .arrow {
+    text-align: center;
+    color: var(--border);
+    font-size: 18px;
+    margin: 2px 0;
+    line-height: 1;
+  }
+
+  .ca-col .arrow { color: var(--ca-dark); }
+  .ra-col .arrow { color: var(--ra-dark); }
+
+  /* Shared middle section */
+  .shared-section {
+    max-width: 1200px;
+    margin: 32px auto 0;
+    background: var(--surface);
+    border: 1px solid var(--both);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .shared-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .shared-title h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--both);
+  }
+
+  .shared-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .shared-step {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    transition: border-color 0.15s;
+  }
+
+  .shared-step:hover {
+    border-color: var(--both);
+  }
+
+  .shared-step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--both);
+    margin-bottom: 4px;
+  }
+
+  .shared-step-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* KPI strip */
+  .kpi-strip {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .kpi {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .kpi-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Human Resources Recruitment Operations</div>
+  <h1>人材紹介 オペレーションフロー</h1>
+  <p style="color:var(--text-muted);font-size:13px;">有料職業紹介事業における CA / RA 業務フロー</p>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ca)"></div>CA（候補者担当）</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ra)"></div>RA（求人企業担当）</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--both)"></div>CA・RA 共同</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#67e8f9"></div>自動化可能</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fca5a5"></div>重要判断</div>
+  </div>
+</header>
+
+<div class="columns">
+
+  <!-- CA Column -->
+  <div class="ca-col">
+    <div class="column-header">
+      <div class="icon ca-icon">👤</div>
+      <div>
+        <h2 style="color:var(--ca)">CA（キャリアアドバイザー）</h2>
+        <div class="sub">候補者側 — 求職者の担当</div>
+      </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="phase">
+      <div class="phase-title">Phase 1 — 候補者獲得</div>
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">候補者集客・スカウト送信</div>
+        <div class="step-detail">媒体検索 / スカウトメール送信 / 流入管理</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">初回接触・面談設定</div>
+        <div class="step-detail">返信対応 / ヒアリング面談の日程調整 / リマインド送信</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="phase-title">Phase 2 — ヒアリング・求人マッチング</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">キャリアヒアリング面談</div>
+        <div class="step-detail">転職動機・希望条件・経験スキル・人物像の把握</div>
+        <div class="step-tags"><span class="tag tag-critical">要対面</span><span class="tag tag-manual">手動</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">求人票レコメンド</div>
+        <div class="step-detail">ヒアリング内容をもとに求人提案 / 優先度付け</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span><span class="tag tag-critical">最終は人判断</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-title">応募意向確認・求人説明</div>
+        <div class="step-detail">候補者への求人詳細説明 / 応募合意取得</div>
+        <div class="step-tags"><span class="tag tag-manual">手動</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="phase-title">Phase 3 — 書類・選考サポート</div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-title">職務経歴書 添削・提出</div>
+        <div class="step-detail">レジュメ添削 / 企業向けフォーマット変換 / 推薦状作成</div>
+        <div class="step-tags"><span class="tag tag-auto">AI補助可</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">07</div>
+        <div class="step-title">書類選考結果フォロー</div>
+        <div class="step-detail">通過・落選の連絡 / フィードバック共有 / 再提案</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">08</div>
+        <div class="step-title">面接対策・日程調整</div>
+        <div class="step-detail">企業情報・想定Q&A共有 / 面接日程の候補者側調整</div>
+        <div class="step-tags"><span class="tag tag-auto">日程: 自動化◎</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase">
+      <div class="phase-title">Phase 4 — 選考中フォロー</div>
+      <div class="step">
+        <div class="step-num">09</div>
+        <div class="step-title">面接後フィードバック収集</div>
+        <div class="step-detail">面接後の感触ヒアリング / 志望度確認 / 懸念点把握</div>
+        <div class="step-tags"><span class="tag tag-critical">関係構築</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-title">選考通過・落選連絡</div>
+        <div class="step-detail">結果通知 / 次フェーズ案内 / 落選時の代替求人提案</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase">
+      <div class="phase-title">Phase 5 — 内定・入社サポート</div>
+      <div class="step">
+        <div class="step-num">11</div>
+        <div class="step-title">内定条件確認・年収交渉サポート</div>
+        <div class="step-detail">オファー内容確認 / 条件交渉の間に入る / 承諾判断サポート</div>
+        <div class="step-tags"><span class="tag tag-critical">重要</span><span class="tag tag-manual">手動</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">12</div>
+        <div class="step-title">入社承諾・退職サポート</div>
+        <div class="step-detail">現職退職手続きアドバイス / 引き留め対応 / 入社日調整</div>
+        <div class="step-tags"><span class="tag tag-critical">重要</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">13</div>
+        <div class="step-title">入社後フォロー</div>
+        <div class="step-detail">入社1週・1ヶ月後のケア / 定着確認 / 追加紹介</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RA Column -->
+  <div class="ra-col">
+    <div class="column-header">
+      <div class="icon ra-icon">🏢</div>
+      <div>
+        <h2 style="color:var(--ra)">RA（リクルーティングアドバイザー）</h2>
+        <div class="sub">求人企業側 — クライアント担当</div>
+      </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="phase">
+      <div class="phase-title">Phase 1 — 新規開拓・ヒアリング</div>
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">新規クライアント開拓</div>
+        <div class="step-detail">テレアポ / 飛び込み / 紹介 / インバウンド対応</div>
+        <div class="step-tags"><span class="tag tag-manual">手動</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">企業ヒアリング・求人票作成</div>
+        <div class="step-detail">採用背景・ペルソナ・条件・社風・NGラインの把握 / JD作成</div>
+        <div class="step-tags"><span class="tag tag-critical">要対面</span><span class="tag tag-auto">JD: AI補助可</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">契約締結・利用規約確認</div>
+        <div class="step-detail">手数料率・返還規定・独占/非独占の合意</div>
+        <div class="step-tags"><span class="tag tag-critical">重要</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="phase-title">Phase 2 — 候補者提案</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">推薦文作成・候補者推薦</div>
+        <div class="step-detail">CAと連携し候補者情報をまとめて企業へ送付</div>
+        <div class="step-tags"><span class="tag tag-auto">AI補助可</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-title">書類選考の進捗管理</div>
+        <div class="step-detail">企業からの選考結果を収集 / 期限管理 / 督促</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="phase-title">Phase 3 — 面接調整・推進</div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-title">面接日程調整（企業側）</div>
+        <div class="step-detail">面接官の空き確認 / 候補者日程とのマッチング</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">07</div>
+        <div class="step-title">面接前ブリーフィング</div>
+        <div class="step-detail">企業に候補者の背景・懸念点・ポイントを共有</div>
+        <div class="step-tags"><span class="tag tag-manual">手動</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">08</div>
+        <div class="step-title">面接後フィードバック収集（企業）</div>
+        <div class="step-detail">企業の評価・懸念・意向を把握 / CAと情報共有</div>
+        <div class="step-tags"><span class="tag tag-auto">督促: 自動化◎</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase">
+      <div class="phase-title">Phase 4 — 選考推進・関係維持</div>
+      <div class="step">
+        <div class="step-num">09</div>
+        <div class="step-title">選考加速の折衝</div>
+        <div class="step-detail">企業の意思決定を促進 / 他社選考状況の共有 / 優先度引き上げ</div>
+        <div class="step-tags"><span class="tag tag-critical">関係値が重要</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-title">既存クライアント関係維持</div>
+        <div class="step-detail">定期訪問 / 採用状況ヒアリング / 追加求人開拓</div>
+        <div class="step-tags"><span class="tag tag-manual">手動</span></div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase">
+      <div class="phase-title">Phase 5 — オファー・入社手続き</div>
+      <div class="step">
+        <div class="step-num">11</div>
+        <div class="step-title">内定条件のすり合わせ</div>
+        <div class="step-detail">給与・入社日・条件変更交渉 / 内定書類確認</div>
+        <div class="step-tags"><span class="tag tag-critical">重要</span><span class="tag tag-manual">手動</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">12</div>
+        <div class="step-title">入社手続き確認・フォロー</div>
+        <div class="step-detail">入社日確定 / 入社後フォロー（早期退職リスク管理）</div>
+        <div class="step-tags"><span class="tag tag-auto">入社連絡: 自動化◎</span></div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="step-num">13</div>
+        <div class="step-title">請求・入金管理</div>
+        <div class="step-detail">成果報酬の請求書発行 / 返還保証期間管理</div>
+        <div class="step-tags"><span class="tag tag-auto">自動化◎</span><span class="tag tag-critical">返還リスク管理</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shared section -->
+<div class="shared-section">
+  <div class="shared-title">
+    <span style="font-size:20px">🔄</span>
+    <h3>CA・RA 共同オペレーション（マッチング軸）</h3>
+  </div>
+  <div class="shared-grid">
+    <div class="shared-step">
+      <div class="shared-step-title">候補者 × 求人 マッチング会議</div>
+      <div class="shared-step-detail">週次で候補者リストと求人票を突き合わせ。送り込み優先度と推薦方針を決定</div>
+    </div>
+    <div class="shared-step">
+      <div class="shared-step-title">推薦文・推薦書のレビュー</div>
+      <div class="shared-step-detail">CA起案 → RA確認・修正で精度向上。企業の期待値に合わせた文章に</div>
+    </div>
+    <div class="shared-step">
+      <div class="shared-step-title">選考状況の情報共有</div>
+      <div class="shared-step-detail">ATS上でリアルタイムに企業・候補者の温度感を可視化・更新</div>
+    </div>
+    <div class="shared-step">
+      <div class="shared-step-title">内定〜承諾の両面フォロー</div>
+      <div class="shared-step-detail">CA（候補者の迷い解消）・RA（企業の熱量維持）で両面から同時対応</div>
+    </div>
+    <div class="shared-step">
+      <div class="shared-step-title">KPI・進捗レビュー</div>
+      <div class="shared-step-detail">推薦数・書類通過率・内定率・成約数をダッシュボードで管理</div>
+    </div>
+    <div class="shared-step">
+      <div class="shared-step-title">ミスマッチ防止アラート</div>
+      <div class="shared-step-detail">候補者の志望度低下・企業の選考離脱サインを早期検知して対処</div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI strip -->
+<div class="kpi-strip" style="margin-top:24px">
+  <div class="kpi">
+    <div class="kpi-label">CA KPI</div>
+    <div class="kpi-value" style="color:var(--ca)">面談数</div>
+    <div class="kpi-sub">→ 求人提案数 → 応募数</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">CA KPI</div>
+    <div class="kpi-value" style="color:var(--ca)">承諾率</div>
+    <div class="kpi-sub">内定承諾 / 内定獲得数</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">共通 KPI</div>
+    <div class="kpi-value" style="color:var(--both)">成約数</div>
+    <div class="kpi-sub">月次入社確定数</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">RA KPI</div>
+    <div class="kpi-value" style="color:var(--ra)">求人数</div>
+    <div class="kpi-sub">有効求人票の保有数</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">RA KPI</div>
+    <div class="kpi-value" style="color:var(--ra)">通過率</div>
+    <div class="kpi-sub">推薦 → 書類通過率</div>
+  </div>
+</div>
+
+</body>
+</html>
